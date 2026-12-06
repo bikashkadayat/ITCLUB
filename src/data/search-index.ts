@@ -20,7 +20,7 @@ const pages: SearchItem[] = [
   { id: "about", title: "About the Club", subtitle: "Vision, mission, objectives, history", href: "/about", group: "Pages" },
   { id: "departments", title: "Departments", subtitle: "Six functional departments", href: "/departments", group: "Pages" },
   { id: "committee", title: "Executive Committee", subtitle: "Office-bearers and faculty advisor", href: "/committee", group: "Pages" },
-  { id: "membership", title: "Membership", subtitle: "Eligibility, benefits, apply online", href: "/membership", group: "Pages", keywords: "join apply form" },
+  { id: "membership", title: "Membership", subtitle: "Eligibility, benefits, apply online", href: "/membership", group: "Pages", keywords: "join apply form register qr code scan" },
   { id: "events", title: "Events", subtitle: "Workshops, hackathons, bootcamps, seminars", href: "/events", group: "Pages" },
   { id: "projects", title: "Projects", subtitle: "Club, research and open-source projects", href: "/projects", group: "Pages" },
   { id: "gallery", title: "Gallery", href: "/gallery", group: "Pages", keywords: "photos images" },

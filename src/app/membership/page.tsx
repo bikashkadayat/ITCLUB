@@ -6,6 +6,7 @@ import { membership } from "@/data/membership";
 import { club } from "@/data/club";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { MembershipQr } from "@/components/shared/membership-qr";
 import { Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
 import { ArrowUpRight } from "lucide-react";
 
@@ -72,6 +73,9 @@ export default function MembershipPage() {
           </Stagger>
         </div>
       </section>
+
+      {/* Register by QR code */}
+      <MembershipQr />
 
       {/* Structure & responsibilities */}
       <section className="section" aria-labelledby="structure-heading">
