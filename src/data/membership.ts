@@ -1,10 +1,10 @@
 export const membership = {
   /** Official Microsoft Forms application. Replaces the old WhatsApp submission. */
   applicationFormUrl:
-    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Et4o_IrKCU6qda2pH4nYKX0H02BU7-dCtYA6BinRPIhUNjgzMllZQkVLWVROOVMzSzFJUllURkpJSC4u",
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Et4o_IrKCU6qda2pH4nYKX0H02BU7-dCtYA6BinRPIhUNEMzNFdIMjFZNktZM1BCVUxLNTVXVUpWRC4u",
   /** Same form, embedded in the page. */
   applicationFormEmbedUrl:
-    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Et4o_IrKCU6qda2pH4nYKX0H02BU7-dCtYA6BinRPIhUNjgzMllZQkVLWVROOVMzSzFJUllURkpJSC4u&embed=true",
+    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Et4o_IrKCU6qda2pH4nYKX0H02BU7-dCtYA6BinRPIhUNEMzNFdIMjFZNktZM1BCVUxLNTVXVUpWRC4u&embed=true",
   eligibility:
     "Any student enrolled in good standing at Tech AI College of Management & Law is eligible to become a member — across the computer science, management and law faculties.",
   process: [
