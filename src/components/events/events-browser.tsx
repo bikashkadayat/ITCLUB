@@ -84,6 +84,7 @@ export function EventCard({ event: e, status }: { event: ClubEvent; status: Even
         {(dept || e.host) && <span className="ml-auto text-xs text-muted-foreground lg:text-[11px]">{dept?.shortName ?? e.host}</span>}
       </div>
       <h3 className="mt-4 text-lg font-semibold leading-snug"><Link href={`/events/${e.slug}`} className="hover:text-primary">{e.title}</Link></h3>
+      {e.subtitle && <p className="mt-1 text-sm text-muted-foreground">{e.subtitle}</p>}
       <dl className="mt-4 space-y-2 text-sm text-foreground/80">
         <div className="flex items-center gap-2.5">
           <CalendarDays className="size-4 text-primary" aria-hidden />
@@ -93,7 +94,7 @@ export function EventCard({ event: e, status }: { event: ClubEvent; status: Even
         <div className="flex items-center gap-2.5">
           <Clock className="size-4 text-primary" aria-hidden />
           <dt className="sr-only">Time</dt>
-          <dd>{spanDays(e.date, e.endDate) > 1 ? `${spanDays(e.date, e.endDate)} days · ${formatTimeSpan(e.date, e.endDate)}` : e.duration ? `${formatTimeSpan(e.date, e.endDate)} · ${e.duration}` : formatTimeSpan(e.date, e.endDate)}</dd>
+          <dd>{e.time ? e.time : spanDays(e.date, e.endDate) > 1 ? `${spanDays(e.date, e.endDate)} days · ${formatTimeSpan(e.date, e.endDate)}` : e.duration ? `${formatTimeSpan(e.date, e.endDate)} · ${e.duration}` : formatTimeSpan(e.date, e.endDate)}</dd>
         </div>
         <div className="flex items-center gap-2.5">
           <MapPin className="size-4 text-primary" aria-hidden />

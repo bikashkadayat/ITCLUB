@@ -34,6 +34,9 @@ export function formatTimeSpan(startIso: string, endIso?: string) {
   return endIso && isSameDay(startIso, endIso) ? `${formatTime(startIso)} – ${formatTime(endIso)}` : formatTime(startIso);
 }
 
+/** The hours to show for an event: the announced daily hours when given, otherwise derived from its dates. */
+export const eventTime = (e: { date: string; endDate?: string; time?: string }) => e.time ?? formatTimeSpan(e.date, e.endDate);
+
 export function formatTime(iso: string) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";

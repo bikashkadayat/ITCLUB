@@ -7,7 +7,7 @@ import { groupEvents, nextEventOf, getEventStatus, eventEnd } from "@/lib/event-
 import { useNow } from "@/lib/use-now";
 import { Countdown } from "@/components/shared/countdown";
 import { Reveal } from "@/components/shared/reveal";
-import { formatDateRange, formatTimeSpan } from "@/lib/utils";
+import { formatDateRange, eventTime } from "@/lib/utils";
 
 /** Homepage spotlight: the live event, or the nearest upcoming one, plus the next three. */
 export function NextEvent({ buildNow }: { buildNow: string }) {
@@ -35,7 +35,7 @@ export function NextEvent({ buildNow }: { buildNow: string }) {
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80">
                       <span className="inline-flex items-center gap-2">
                         <CalendarDays className="size-4" aria-hidden />
-                        {formatDateRange(e.date, e.endDate)} · {formatTimeSpan(e.date, e.endDate)}
+                        {formatDateRange(e.date, e.endDate)} · {eventTime(e)}
                       </span>
                       <span className="inline-flex items-center gap-2">
                         <MapPin className="size-4" aria-hidden /> {e.venue}
@@ -77,7 +77,7 @@ export function NextEvent({ buildNow }: { buildNow: string }) {
                     <div className="min-w-0">
                       <p className="truncate font-medium">{p.title}</p>
                       <p className="text-xs text-muted-foreground">
-                        {p.type} · {formatDateRange(p.date, p.endDate)} · {formatTimeSpan(p.date, p.endDate)}
+                        {p.type} · {formatDateRange(p.date, p.endDate)} · {eventTime(p)}
                       </p>
                     </div>
                     <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />

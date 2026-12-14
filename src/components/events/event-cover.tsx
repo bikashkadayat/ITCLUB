@@ -1,9 +1,11 @@
+import Image from "next/image";
 import type { ClubEvent, EventType } from "@/data/events";
 import { Photo } from "@/components/shared/photo";
 import { cn } from "@/lib/utils";
 
 /**
- * The top of an event card. A photograph when one fits the session; otherwise a
+ * The top of an event card. The event's official artwork when it has one (shown
+ * whole, never cropped); a photograph when one fits the session; otherwise a
  * bold typographic cover (format word + date stamp), never a drawn scene.
  */
 const cover: Record<EventType, { word: string; surface: string }> = {
@@ -26,6 +28,14 @@ function stamp(iso: string) {
 }
 
 export function EventCover({ event: e, className, sizes }: { event: ClubEvent; className?: string; sizes?: string }) {
+  if (e.cover) {
+    return (
+      <div className={cn("absolute inset-0 bg-brand-ink", className)}>
+        {/* Decorative here: the card's own text carries the same information. */}
+        <Image src={e.cover.src} alt="" fill sizes={sizes} className="object-contain" />
+      </div>
+    );
+  }
   if (e.photo) return <Photo name={e.photo} className={cn("absolute inset-0", className)} sizes={sizes} />;
   const c = cover[e.type];
   const { day, month } = stamp(e.date);

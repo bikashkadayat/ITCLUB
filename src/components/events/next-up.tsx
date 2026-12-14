@@ -4,7 +4,7 @@ import type { ClubEvent } from "@/data/events";
 import { nextEventOf, getEventStatus, eventEnd } from "@/lib/event-status";
 import { useNow } from "@/lib/use-now";
 import { Countdown } from "@/components/shared/countdown";
-import { formatDateRange, formatTimeSpan } from "@/lib/utils";
+import { formatDateRange, eventTime } from "@/lib/utils";
 import { EventCover } from "./event-cover";
 
 /** Events-page hero card: the live event if one is on, otherwise the nearest upcoming one. */
@@ -19,7 +19,7 @@ export function NextUp({ events, buildNow }: { events: ClubEvent[]; buildNow: st
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{live ? "Happening now" : "Next up"}</p>
         <p className="mt-2 text-xl font-semibold">{e.title}</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {formatDateRange(e.date, e.endDate)} · {formatTimeSpan(e.date, e.endDate)} · {e.venue}
+          {formatDateRange(e.date, e.endDate)} · {eventTime(e)} · {e.venue}
         </p>
         <Countdown target={e.date} end={eventEnd(e)} className="mt-5" />
       </div>

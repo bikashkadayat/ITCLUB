@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin, Clock } from "lucide-react";
 import { committeeWithPhotos } from "@/lib/team-photos";
@@ -10,6 +11,7 @@ import { Photo } from "@/components/shared/photo";
 import { eventEnd } from "@/lib/event-status";
 import { Reveal } from "@/components/shared/reveal";
 import { EventDays } from "./event-days";
+import { RegisterButton } from "./register-button";
 
 /**
  * When a featured event has no fitting photograph, its visual column shows the
@@ -55,11 +57,12 @@ export function FeaturedEvent({ event: e, variant = "dark", buildNow }: { event:
                   <StatusBadge date={e.date} endDate={e.endDate} buildNow={buildNow} onDark={!light} />
                 </div>
                 <h2 id={`featured-${e.slug}`} className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl">{e.title}</h2>
+                {e.subtitle && <p className={cn("mt-2 text-xl font-medium sm:text-2xl", light ? "text-foreground/85" : "text-white/90")}>{e.subtitle}</p>}
                 {e.tagline && <p className={cn("mt-4 text-lg font-medium sm:text-xl", light ? "text-primary" : "text-brand-coral-light")}>{e.tagline}</p>}
                 {e.motto && <p className={cn("mt-1 text-sm italic", light ? "text-muted-foreground" : "text-white/70")}>{e.motto}</p>}
                 <p className={cn("mt-4 max-w-xl text-pretty", light ? "text-muted-foreground" : "text-white/80")}>{e.summary.replace(/^Build • Learn • Showcase\. /, "")}</p>
                 <dl className={cn("mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm", light ? "text-foreground/80" : "text-white/85")}>
-                  <div className="inline-flex items-center gap-2"><CalendarDays className="size-4" aria-hidden /><dt className="sr-only">Dates</dt><dd>{formatDateRange(e.date, e.endDate)} · {spanDays(e.date, e.endDate) > 1 ? `from ${formatTimeSpan(e.date)}` : formatTimeSpan(e.date, e.endDate)}</dd></div>
+                  <div className="inline-flex items-center gap-2"><CalendarDays className="size-4" aria-hidden /><dt className="sr-only">Dates</dt><dd>{formatDateRange(e.date, e.endDate)} · {e.time ? e.time : spanDays(e.date, e.endDate) > 1 ? `from ${formatTimeSpan(e.date)}` : formatTimeSpan(e.date, e.endDate)}</dd></div>
                   <div className="inline-flex items-center gap-2"><MapPin className="size-4" aria-hidden /><dt className="sr-only">Venue</dt><dd>{e.venue}</dd></div>
                   {e.duration && <div className="inline-flex items-center gap-2"><Clock className="size-4" aria-hidden /><dt className="sr-only">Duration</dt><dd>{e.duration}</dd></div>}
                 </dl>
@@ -79,16 +82,31 @@ export function FeaturedEvent({ event: e, variant = "dark", buildNow }: { event:
                 <p className={cn("mt-6 text-xs font-semibold uppercase tracking-[0.22em]", light ? "text-muted-foreground" : "text-white/60")}>Starts in</p>
                 <Countdown target={e.date} end={eventEnd(e)} className={cn("mt-3", !light && "[&>div]:border-white/15 [&>div]:bg-white/10 [&_span]:text-white [&_span:last-child]:text-white/60")} />
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/events/${e.slug}`} className={cn("inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors", light ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-white text-brand-blue hover:bg-white/90")}>
+                  {e.registrationUrl && <RegisterButton href={e.registrationUrl} eventTitle={e.title} onDark={!light} />}
+                  <Link
+                    href={`/events/${e.slug}`}
+                    className={cn(
+                      "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors",
+                      e.registrationUrl
+                        ? light ? "border border-border bg-background hover:bg-muted" : "border border-white/30 text-white hover:bg-white/10"
+                        : light ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-white text-brand-blue hover:bg-white/90"
+                    )}
+                  >
                     {e.days ? "See the full programme" : "Event details"} <ArrowRight className="size-4" aria-hidden />
                   </Link>
-                  <Link href="/membership" className={cn("inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-sm font-semibold transition-colors", light ? "border-border bg-background hover:bg-muted" : "border-white/30 text-white hover:bg-white/10")}>
-                    Become a Member to take part
-                  </Link>
+                  {!e.registrationUrl && (
+                    <Link href="/membership" className={cn("inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-sm font-semibold transition-colors", light ? "border-border bg-background hover:bg-muted" : "border-white/30 text-white hover:bg-white/10")}>
+                      Become a Member to take part
+                    </Link>
+                  )}
                 </div>
               </div>
               <div className="flex items-center lg:col-span-5">
-                {e.photo ? (
+                {e.cover ? (
+                  <Link href={`/events/${e.slug}`} className={cn("group block w-full overflow-hidden rounded-[1.5rem] bg-brand-ink shadow-2xl ring-1", light ? "ring-border/70" : "ring-white/15")}>
+                    <Image src={e.cover.src} alt={e.cover.alt} width={e.cover.width} height={e.cover.height} sizes="(min-width: 1024px) 40vw, 100vw" className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
+                  </Link>
+                ) : e.photo ? (
                   <div className={cn("group relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] shadow-2xl ring-1", light ? "ring-border/70" : "ring-white/15")}>
                     <Photo name={e.photo} className="absolute inset-0" fade={false} sizes="(min-width: 1024px) 40vw, 100vw" />
                   </div>

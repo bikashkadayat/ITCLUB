@@ -13,10 +13,14 @@ export type EventType = "Meeting" | "Discussion" | "Workshop" | "Innovation Week
 export interface ClubEvent {
   slug: string;
   title: string;
+  /** Second line of the name, e.g. "Tech AI Intra-College Hackathon". */
+  subtitle?: string;
   type: EventType;
   /** ISO date-time (Nepal time, UTC+05:45). */
   date: string;
   endDate?: string;
+  /** Daily hours as announced, for multi-day events that run the same hours each day. */
+  time?: string;
   venue: string;
   /** Organising department, when one department hosts the event. */
   department?: DepartmentSlug;
@@ -25,8 +29,13 @@ export interface ClubEvent {
   summary: string;
   description: string;
   highlights?: string[];
+  /** Social-sharing image (JPEG, 1200 px wide). */
   image?: string;
+  /** Official event artwork with the text baked in. Always shown whole, never cropped. */
+  cover?: { src: string; alt: string; width: number; height: number };
   registrationOpen?: boolean;
+  /** Official registration form. When set, the event shows "Register Now" instead of the membership prompt. */
+  registrationUrl?: string;
   /** Featured events get the large card on the Events page. */
   featured?: boolean;
   tagline?: string;
@@ -34,7 +43,7 @@ export interface ClubEvent {
   /** What participants can build (multi-day events). */
   categories?: string[];
   /** Day-by-day programme for multi-day events. */
-  days?: { day: number; date: string; theme: string; time?: string; activities: string[]; activity?: string; showcase?: boolean }[];
+  days?: { day: number; date: string; /** Bikram Sambat date, when announced. */ bsDate?: string; theme: string; time?: string; activities?: string[]; /** Timed sessions, when the day has a fixed timetable. */ slots?: { time: string; title: string }[]; activity?: string; showcase?: boolean }[];
   showcase?: { title: string; description: string };
   /** Banner photograph, when a fitting one exists (see data/visuals). */
   photo?: VisualKey;
@@ -55,7 +64,21 @@ export interface ClubEvent {
   duration?: string;
   /** Committee member ids (photos and roles come from the committee data) plus a label. */
   facilitators?: { memberId: string; label: string }[];
-  topics?: { title: string; items: string[]; goal?: string }[];
+  topics?: { title: string; items: string[]; goal?: string; /** What the theme covers. */ about?: string; /** Label above `items`, e.g. "Example ideas". */ itemsLabel?: string }[];
+  /** One line shown under the topics heading. */
+  topicsNote?: string;
+  /** External mentor (not a committee member). */
+  mentor?: { name: string; role: string; about?: string };
+  /** Participation rules, shown with the eligibility statement. */
+  rules?: { title: string; text: string }[];
+  /** Anything about participation that is still to be confirmed. */
+  rulesNote?: string;
+  /** Replaces the default "How to take part" steps. */
+  howToJoin?: string[];
+  format?: string;
+  organizer?: string;
+  hostInstitution?: string;
+  contactEmail?: string;
   /** Judging criteria (competitions). */
   criteria?: string[];
   /** What every team presents at the end. */
@@ -254,6 +277,112 @@ export const events: ClubEvent[] = [
     ],
     deliverables: ["Problem Statement", "Proposed Solution", "Prototype or Demo", "Social Impact", "Future Roadmap"],
     registrationOpen: true,
+  },
+  {
+    slug: "technova-2026",
+    title: "TECHNOVA 2026",
+    subtitle: "Tech AI Intra-College Hackathon",
+    tagline: "Innovate Beyond Limits.",
+    type: "Hackathon",
+    featured: true,
+    date: "2026-12-27T06:30:00+05:45",
+    endDate: "2026-12-28T10:30:00+05:45",
+    time: "6:30 AM – 10:30 AM (both days)",
+    venue: "Tech AI College of Management & Law, New Baneshwor, Kathmandu, Nepal",
+    format: "Two-Day, In-Person Intra-College Hackathon",
+    organizer: "Tech & AI Innovation Club",
+    hostInstitution: "Tech AI College of Management & Law",
+    contactEmail: "techandaiinnovation@gmail.com",
+    cover: {
+      src: "/images/events/technova-2026-cover.webp",
+      alt: "TECHNOVA 2026 poster: Tech AI Intra-College Hackathon, Innovate Beyond Limits. 27 and 28 December 2026, 6:30 AM to 10:30 AM both days, at Tech AI College of Management & Law, New Baneshwor, Kathmandu. Organized by the Tech & AI Innovation Club.",
+      width: 1672,
+      height: 941,
+    },
+    image: "/images/events/technova-2026-og.jpg",
+    registrationOpen: true,
+    registrationUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Et4o_IrKCU6qda2pH4nYKX0H02BU7-dCtYA6BinRPIhUNDU0NlRSTVhRVUo3RTREWTVRR0dQRjVFQi4u",
+    eligibility:
+      "Participation is exclusively limited to currently enrolled BSc CSIT, BCA and MBA students of Tech AI College of Management & Law. Students from other colleges and institutions are not eligible.",
+    summary:
+      "A two-day intra-college hackathon where BSc CSIT, BCA and MBA students of Tech AI College team up to build working, technology-driven solutions to real-world challenges.",
+    description:
+      "TECHNOVA 2026 is a two-day intra-college hackathon organized by the Tech & AI Innovation Club at Tech AI College of Management & Law. The event aims to bring together students from BSc CSIT, BCA and MBA programs to collaborate, innovate and develop practical technology-driven solutions to real-world challenges.\n\nParticipants will work in teams of 2–4 members to identify problems, generate innovative ideas and develop working prototypes or proofs of concept. The hackathon encourages interdisciplinary collaboration, combining technical expertise, artificial intelligence, business strategy and entrepreneurial thinking.\n\nThrough mentorship, hands-on development, project demonstrations and professional evaluation, TECHNOVA 2026 will provide students with an opportunity to strengthen their technical, analytical, creative and problem-solving skills.",
+    highlights: [
+      "Two-day hands-on hackathon",
+      "Interdisciplinary team collaboration",
+      "AI and emerging technology innovation",
+      "Mentorship and technical guidance",
+      "Real-world problem-solving",
+      "Working prototype development",
+      "Live project demonstrations",
+      "Professional judging and evaluation",
+      "Certificates and recognition",
+    ],
+    topicsLabel: "Challenge themes",
+    topicsNote: "Each team selects one theme. The example ideas are illustrative; teams are free to propose their own.",
+    topics: [
+      { title: "Artificial Intelligence and Emerging Technologies", about: "AI applications, automation and intelligent systems.", itemsLabel: "Example ideas", items: ["Document summarizer", "College notice assistant", "Simple classifier with stated limitations"] },
+      { title: "Education and Smart Learning", about: "Digital learning, academic management and student productivity.", itemsLabel: "Example ideas", items: ["Peer doubt-solving platform", "Adaptive quiz tool", "Assignment and timetable planner"] },
+      { title: "Business Innovation and Entrepreneurship", about: "Business automation, digital commerce, fintech concepts and business intelligence.", itemsLabel: "Example ideas", items: ["Inventory and sales tracker for small shops", "Sales dashboard", "Startup idea validator"] },
+      { title: "Environment and Sustainability", about: "Waste, environmental monitoring and resource use.", itemsLabel: "Example ideas", items: ["Waste pickup scheduler", "Air-quality dashboard from public data", "Campus energy tracker"] },
+      { title: "Accessibility and Digital Inclusion", about: "Accessible and inclusive services and assistive technology.", itemsLabel: "Example ideas", items: ["Text-to-speech reader", "Website accessibility checker", "Guided form assistant"] },
+      { title: "Community Development and Open Innovation", about: "Local challenges, public services, civic technology and everyday problems not covered above.", itemsLabel: "Example ideas", items: ["Community issue reporter", "Local services directory", "Blood-donor coordination tool"] },
+    ],
+    days: [
+      {
+        day: 1,
+        date: "2026-12-27",
+        bsDate: "12 Poush 2083",
+        theme: "Ideation, Planning and Development",
+        time: "6:30 – 10:30 AM",
+        slots: [
+          { time: "6:30–7:00 AM", title: "Registration and Opening" },
+          { time: "7:00–7:30 AM", title: "Welcome and Hackathon Briefing" },
+          { time: "7:30–8:00 AM", title: "Team Coordination and Ideation" },
+          { time: "8:00–8:30 AM", title: "Problem Identification and Planning" },
+          { time: "8:30–10:00 AM", title: "Development and Prototyping" },
+          { time: "10:00–10:30 AM", title: "Progress Review and Closing" },
+        ],
+      },
+      {
+        day: 2,
+        date: "2026-12-28",
+        bsDate: "13 Poush 2083",
+        theme: "Final Development and Project Showcase",
+        time: "6:30 – 10:30 AM",
+        slots: [
+          { time: "6:30–6:45 AM", title: "Attendance and Recap" },
+          { time: "6:45–8:15 AM", title: "Final Development and Testing" },
+          { time: "8:15–8:45 AM", title: "Project Submission" },
+          { time: "8:45–9:45 AM", title: "Presentation and Demonstration" },
+          { time: "9:45–10:15 AM", title: "Judging and Feedback" },
+          { time: "10:15–10:30 AM", title: "Recognition and Closing" },
+        ],
+      },
+    ],
+    mentor: { name: "Mr. Anish Pokharel", role: "Designated Event Mentor, TECHNOVA 2026" },
+    objectives: [
+      "Promote practical and experiential learning.",
+      "Encourage collaboration between BSc CSIT, BCA and MBA students.",
+      "Develop technology-based solutions to real-world problems.",
+      "Promote responsible use of AI and emerging technologies.",
+      "Strengthen technical, analytical and entrepreneurial skills.",
+      "Develop teamwork, leadership and presentation abilities.",
+      "Establish a sustainable student innovation culture.",
+    ],
+    rules: [
+      { title: "Teams of 2–4", text: "Teams may combine students from different eligible programs, and cross-program teams are encouraged." },
+      { title: "College ID", text: "Every team member must meet the eligibility requirement, verified with a valid college identity card." },
+      { title: "Bring your own laptop", text: "Participants bring their own laptops, chargers and development equipment unless otherwise arranged." },
+      { title: "Build it at the event", text: "Projects must be developed or substantially improved during the hackathon. Open-source libraries and AI tools must be disclosed; plagiarism and copied submissions are not permitted." },
+    ],
+    rulesNote: "Final registration rules, including any deadline, team limit or fee, will be announced by the organizing committee.",
+    howToJoin: [
+      "Form a team of 2–4 currently enrolled BSc CSIT, BCA or MBA students of Tech AI College.",
+      "Register through the official registration form.",
+      "On both days, bring your college identity card, laptop and charger.",
+    ],
   },
   {
     slug: "annual-project-exhibition-2026",
